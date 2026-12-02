@@ -1,107 +1,120 @@
 :root {
-  --bg: #dce4ec;
-  --navy: #2c4560;
-  --copper: #c9795a;
-  --copper-dark: #b8654a;
+  --bg: #faf8f2;      /* cream */
+  --blue: #4a5a9c;    /* names, border */
+  --orange: #d9552b;  /* accents */
+  --soft-blue: #8aa8c8;
 }
 
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--navy);
-  font-family: "EB Garamond", Georgia, "Times New Roman", serif;
-  font-size: 1.15rem;
+  color: var(--blue);
+  font-family: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
   line-height: 1.6;
-  position: relative;
   min-height: 100vh;
+  position: relative;
 }
 
-/* Copper frame around the header area */
+/* Blue border + corner flowers, like the invitation (covers the whole page) */
 .frame {
   position: absolute;
-  top: 5rem;
-  left: 3.5%;
-  right: 3.5%;
-  height: 28rem;
-  border-top: 4px solid var(--copper);
-  border-left: 4px solid var(--copper);
-  border-right: 4px solid #e8a888;
+  inset: 14px;
+  border: 4px solid var(--blue);
   pointer-events: none;
 }
-.sprig {
+.flower {
   position: absolute;
-  top: -5rem;
-  left: -3.5vw;
-  width: min(48vw, 520px);
-  height: auto;
+  width: clamp(90px, 14vw, 190px);
+  aspect-ratio: 190 / 150;
 }
+.tl { top: 8px; left: 8px; }
+.tr { top: 8px; right: 8px; transform: scaleX(-1); }
+.bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+.br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
 
 .hero {
   position: relative;
   text-align: center;
-  padding: 14rem 1rem 2rem;
+  padding: 7rem 2rem 1.5rem;
+}
+.kicker {
+  margin: 0 0 1.5rem;
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(1rem, 2.6vw, 1.3rem);
 }
 h1 {
   margin: 0;
   font-weight: 400;
-  font-size: clamp(2rem, 6vw, 3.6rem);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-style: italic;
+  color: var(--blue);
+  font-size: clamp(2.6rem, 9vw, 5rem);
+  line-height: 1.2;
 }
-.amp { font-size: 0.85em; }
+.amp {
+  display: block;
+  color: var(--orange);
+  font-size: 0.6em;
+}
 
-.details, .countdown {
-  margin: 0;
+.details, .place, .countdown { margin: 0; }
+.details {
+  margin-top: 2.2rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-size: clamp(0.85rem, 2.2vw, 1.1rem);
+  letter-spacing: 0.04em;
+  font-size: clamp(1.1rem, 3.4vw, 1.6rem);
 }
-.details { margin-top: 2.2rem; }
+.place { margin-top: 0.8rem; }
+.countdown {
+  margin-top: 1rem;
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.95rem;
+}
 
 nav {
-  margin-top: 2.5rem;
+  margin-top: 2rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem 1.8rem;
 }
 nav a {
-  color: var(--navy);
+  color: var(--blue);
   text-decoration: none;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   font-size: 1rem;
   padding: 0.3rem 0.4rem;
   border-bottom: 2px solid transparent;
-  transition: border-color 0.2s;
+  transition: color 0.2s, border-color 0.2s;
 }
-nav a:hover, nav a.active { border-bottom-color: var(--navy); }
+nav a:hover, nav a.active {
+  color: var(--orange);
+  border-bottom-color: var(--orange);
+}
 
 main {
   position: relative;
   max-width: 960px;
   margin: 0 auto;
-  padding: 3rem 1.25rem 2rem;
+  padding: 2.5rem 2rem 2rem;
 }
 
 .welcome { text-align: center; max-width: 36rem; margin: 0 auto 2.5rem; }
 .welcome h2 {
   font-weight: 400;
+  color: var(--orange);
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  font-size: 1.3rem;
   margin: 0 0 1rem;
-}
-.welcome h2::after {
-  content: "";
-  display: block;
-  width: 60px;
-  height: 2px;
-  background: var(--copper);
-  margin: 0.8rem auto 0;
 }
 
 .photos {
@@ -115,10 +128,8 @@ main {
 .photos figure {
   margin: 0;
   aspect-ratio: 4 / 5;
-  background: #c9d4e0; /* shown until the photo is added */
-  border: 3px solid var(--copper);
-  padding: 8px;
-  background-clip: content-box;
+  background: #e9edf5; /* shown until the photo is added */
+  border: 4px solid var(--blue);
   overflow: hidden;
 }
 .photos img {
@@ -126,33 +137,32 @@ main {
   height: 100%;
   object-fit: cover;
   display: block;
-  color: transparent; /* hide alt text if the image is missing */
+  color: transparent;
 }
 
 .cta { text-align: center; margin: 2.5rem 0 0; }
 .button {
   display: inline-block;
   padding: 0.8rem 2rem;
-  background: var(--copper);
+  background: var(--orange);
   color: #fff;
   text-decoration: none;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
   transition: background 0.2s;
 }
-.button:hover { background: var(--copper-dark); }
+.button:hover { background: var(--blue); }
 
 footer {
+  position: relative;
   text-align: center;
-  padding: 2rem 1rem 3rem;
-  letter-spacing: 0.15em;
+  padding: 2rem 1rem 4rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   font-size: 0.85rem;
 }
 
 @media (max-width: 600px) {
-  .frame { top: 3rem; height: 25rem; }
-  .sprig { top: -3rem; width: 70vw; }
-  .hero { padding-top: 11rem; }
+  .hero { padding-top: 6rem; }
 }

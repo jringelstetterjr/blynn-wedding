@@ -4,42 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- TODO: Update the page title and description if names/details change -->
-  <title>Brittany &amp; Andrew – February 26, 2027</title>
-  <meta name="description" content="Brittany &amp; Andrew are getting married February 26, 2027 in Byron Center, MI.">
+  <title>Andrew &amp; Brittany – February 26, 2027</title>
+  <meta name="description" content="Andrew &amp; Brittany are getting married February 26, 2027 in Byron Center, MI.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Invitation-style border and corner flowers -->
   <div class="frame" aria-hidden="true">
-    <!-- Decorative copper sprig (top-left corner) -->
-    <svg class="sprig" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+    <svg width="0" height="0" style="position:absolute">
       <defs>
-        <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#d98a6a"/>
-          <stop offset="1" stop-color="#b8654a"/>
-        </linearGradient>
+        <symbol id="flowers" viewBox="0 0 190 150">
+          <!-- big orange flower -->
+          <g fill="#d9552b">
+            <circle cx="60" cy="18" r="19"/><circle cx="82" cy="36" r="19"/>
+            <circle cx="74" cy="62" r="19"/><circle cx="46" cy="62" r="19"/>
+            <circle cx="38" cy="36" r="19"/><circle cx="60" cy="42" r="22"/>
+          </g>
+          <circle cx="60" cy="42" r="12" fill="#111"/>
+          <!-- blue flower -->
+          <g fill="#8aa8c8">
+            <circle cx="136" cy="62" r="13"/><circle cx="152" cy="74" r="13"/>
+            <circle cx="146" cy="92" r="13"/><circle cx="126" cy="92" r="13"/>
+            <circle cx="120" cy="74" r="13"/><circle cx="136" cy="76" r="15"/>
+          </g>
+          <circle cx="136" cy="76" r="8" fill="#111"/>
+          <!-- small dusty pink flower -->
+          <g fill="#c98470">
+            <circle cx="30" cy="104" r="9"/><circle cx="42" cy="112" r="9"/>
+            <circle cx="37" cy="126" r="9"/><circle cx="23" cy="126" r="9"/>
+            <circle cx="18" cy="112" r="9"/><circle cx="30" cy="114" r="10"/>
+          </g>
+          <circle cx="30" cy="114" r="4" fill="#111"/>
+          <circle cx="65" cy="128" r="3" fill="#d9a08c"/>
+          <circle cx="95" cy="138" r="3" fill="#d9a08c"/>
+        </symbol>
       </defs>
-      <g fill="url(#foil)">
-        <path d="M0 150 C80 120 180 90 330 60 L332 64 C185 96 85 126 0 156Z"/>
-        <ellipse cx="60"  cy="125" rx="28" ry="9"  transform="rotate(-25 60 125)"/>
-        <ellipse cx="110" cy="105" rx="30" ry="9"  transform="rotate(-30 110 105)"/>
-        <ellipse cx="165" cy="85"  rx="30" ry="9"  transform="rotate(-25 165 85)"/>
-        <ellipse cx="225" cy="68"  rx="28" ry="9"  transform="rotate(-20 225 68)"/>
-        <ellipse cx="285" cy="52"  rx="26" ry="8"  transform="rotate(-15 285 52)"/>
-        <ellipse cx="85"  cy="155" rx="28" ry="9"  transform="rotate(20 85 155)"/>
-        <ellipse cx="145" cy="130" rx="30" ry="9"  transform="rotate(15 145 130)"/>
-        <ellipse cx="205" cy="108" rx="28" ry="9"  transform="rotate(10 205 108)"/>
-        <ellipse cx="265" cy="88"  rx="26" ry="8"  transform="rotate(8 265 88)"/>
-        <ellipse cx="335" cy="55"  rx="14" ry="6"  transform="rotate(-10 335 55)"/>
-      </g>
     </svg>
+    <svg class="flower tl"><use href="#flowers"/></svg>
+    <svg class="flower tr"><use href="#flowers"/></svg>
+    <svg class="flower bl"><use href="#flowers"/></svg>
+    <svg class="flower br"><use href="#flowers"/></svg>
   </div>
 
   <header class="hero">
-    <h1>Brittany <span class="amp">&amp;</span> Andrew</h1>
-    <p class="details">February 26, 2027 &bull; Byron Center, MI</p>
+    <p class="kicker">The Wedding of</p>
+    <h1>Andrew <span class="amp">&amp;</span> Brittany</h1>
+    <p class="details">Friday &bull; February 26, 2027</p>
+    <p class="place">Douglas Walker Park &bull; Byron Center, MI</p>
     <p class="countdown" id="countdown">&nbsp;</p>
 
     <!-- TODO: Replace each https://www.google.com with the real link -->
@@ -80,7 +94,7 @@
 
   <footer>
     <!-- TODO: Edit footer text -->
-    <p>Brittany &amp; Andrew &bull; 02.26.2027</p>
+    <p>Andrew &amp; Brittany &bull; 02.26.2027</p>
   </footer>
 
   <script src="script.js"></script>
