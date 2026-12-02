@@ -100,6 +100,16 @@ nav a:hover, nav a.active {
   border-bottom-color: var(--orange);
 }
 
+/* Small divider between header and main */
+main::before {
+  content: "";
+  display: block;
+  width: 90%;
+  height: 2px;
+  background: var(--orange);
+  margin: 0 auto 2.5rem;
+}
+
 main {
   position: relative;
   max-width: 960px;
