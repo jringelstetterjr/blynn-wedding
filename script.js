@@ -1,6 +1,7 @@
 // TODO: Update the wedding date (year, month [1-12], day) and local time if needed
 const WEDDING_DATE = new Date(2027, 2 - 1, 26);
-const LINK = "https://www.theknot.com/andrewandbrittanyhulbert";
+const WEBSITE_LINK = "https://www.theknot.com/andrewandbrittanyhulbert";
+const RSVP_LINK = "https://www.theknot.com/us/brittany-ringelstetter-and-andrew-hulbert-2027-02-26/rsvp";
 (function () {
   const el = document.getElementById("countdown");
   const today = new Date();
@@ -12,6 +13,9 @@ const LINK = "https://www.theknot.com/andrewandbrittanyhulbert";
   else if (days === 0) el.textContent = "Today's the day!";
   else el.textContent = "Thank you for celebrating with us!";
 
-  const linkEl = document.getElementById("link");
-  linkEl.href = LINK;
+  const websiteLinkEl = document.getElementById("website_link");
+  websiteLinkEl.href = WEBSITE_LINK;
+
+  const rsvpLinkEl = document.getElementById("rsvp_link");
+  rsvpLinkEl.href = RSVP_LINK;
 })();
