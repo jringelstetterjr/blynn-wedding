@@ -150,7 +150,7 @@ main {
   color: transparent;
 }
 
-.cta { text-align: center; margin: 2.5rem 0 0; display: grid; gap: 1rem; }
+.cta { text-align: center; margin: 2.5rem 0 0; display: grid; gap: 0.5rem; }
 .button-group {
   display: grid;
   justify-content: center;
